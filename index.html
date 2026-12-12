@@ -1,0 +1,159 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Dashboard analítico de StreamMetrics">
+
+    <title>StreamMetrics | Dashboard</title>
+
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+    <div class="dashboard">
+
+        <!-- ENCABEZADO -->
+        <header class="header">
+            <div class="brand">
+                <h1>StreamMetrics</h1>
+                <span>Analytics Platform</span>
+            </div>
+
+            <nav class="navigation" aria-label="Navegación principal">
+                <a href="#inicio" aria-current="page">Inicio</a>
+                <a href="#metricas">Métricas</a>
+                <a href="#actividad">Actividad</a>
+            </nav>
+
+            <div class="user-info" aria-label="Sesión activa">
+                <span class="user-avatar" aria-hidden="true">A</span>
+                <span id="userName">Usuario</span>
+            </div>
+        </header>
+
+        <!-- BARRA LATERAL -->
+        <aside class="sidebar">
+            <h2>Navegación</h2>
+
+            <ul class="sidebar-links">
+                <li><a class="active" href="#inicio" aria-current="page">Resumen general</a></li>
+                <li><a href="#metricas">Indicadores</a></li>
+                <li><a href="#actividad">Actividad reciente</a></li>
+            </ul>
+
+            <div class="sidebar-note">
+                <span class="status-dot" aria-hidden="true"></span>
+                <div>
+                    <strong>Todos los sistemas activos</strong>
+                    <span>Estado de la plataforma</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- CONTENIDO PRINCIPAL -->
+        <main class="content" id="inicio">
+
+            <section class="welcome">
+                <div>
+                    <p class="eyebrow">RESUMEN DE LA PLATAFORMA</p>
+                    <h2>Dashboard analítico</h2>
+                    <p>Monitoreo general de los indicadores de rendimiento de StreamMetrics.</p>
+                </div>
+                <span class="status-pill"><span class="status-dot" aria-hidden="true"></span>En línea</span>
+            </section>
+
+            <section class="metrics" id="metricas" aria-label="Indicadores clave">
+
+                <article class="metric-card">
+                    <div class="metric-card-heading">
+                        <h3>Usuarios activos</h3>
+                        <span class="metric-icon users-icon" aria-hidden="true">U</span>
+                    </div>
+                    <p id="activeUsers">0</p>
+                    <span>Usuarios conectados</span>
+                </article>
+
+                <article class="metric-card">
+                    <div class="metric-card-heading">
+                        <h3>Solicitudes</h3>
+                        <span class="metric-icon requests-icon" aria-hidden="true">S</span>
+                    </div>
+                    <p id="requests">0</p>
+                    <span>Solicitudes procesadas</span>
+                </article>
+
+                <article class="metric-card">
+                    <div class="metric-card-heading">
+                        <h3>Disponibilidad</h3>
+                        <span class="metric-icon availability-icon" aria-hidden="true">%</span>
+                    </div>
+                    <p id="availability">0%</p>
+                    <span>Disponibilidad del servicio</span>
+                </article>
+
+            </section>
+
+            <section class="panel activity" id="actividad">
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">ESTADO EN TIEMPO REAL</p>
+                        <h2>Actividad del sistema</h2>
+                    </div>
+                    <span class="live-label"><span class="status-dot" aria-hidden="true"></span>En vivo</span>
+                </div>
+
+                <p class="system-status" id="systemStatus" role="status" aria-live="polite">
+                    Esperando información...
+                </p>
+
+                <button id="updateButton">
+                    Actualizar métricas
+                </button>
+            </section>
+
+            <section class="panel simulation">
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">ENTRADA DE TEXTO</p>
+                        <h2>Prueba de seguridad DOM</h2>
+                    </div>
+                </div>
+
+                <p class="simulation-description">
+                    Introduce un texto para comprobar
+                    cómo se procesa la información.
+                </p>
+
+                <form class="message-form" id="messageForm">
+                    <label class="sr-only" for="userInput">Mensaje de prueba</label>
+                    <input
+                        type="text"
+                        id="userInput"
+                        placeholder="Escribe un mensaje..."
+                    >
+                    <button id="sendButton" type="submit">Enviar mensaje</button>
+                </form>
+
+                <p class="output" id="output" role="status" aria-live="polite"></p>
+            </section>
+
+        </main>
+
+        <!-- PIE DE PÁGINA -->
+        <footer class="footer">
+            <p>
+                StreamMetrics © 2026 |
+                Arquitectura Cloud con Microsoft Azure
+            </p>
+        </footer>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
